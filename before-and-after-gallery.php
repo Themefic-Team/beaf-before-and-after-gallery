@@ -74,6 +74,30 @@ class BAFG_Before_After_Gallery {
 		$hook = new BafgHook;
 		$hook->init();
 
+		// Keep the slider meta out of core's custom-field write paths.
+		add_filter( 'is_protected_meta', array( $this, 'protect_meta_keys' ), 10, 2 );
+
+	}
+
+	/**
+	 * Mark the plugin's slider meta key as protected.
+	 *
+	 * The key has no leading underscore, so without this WordPress lets any user
+	 * who can edit a slider write it through the core Custom Fields parameters
+	 * (metakeyinput/metavalue, meta[id]), XML-RPC custom_fields and similar,
+	 * bypassing BEAF_Metabox::save_metabox() and its sanitization.
+	 * The plugin's own save path uses update_post_meta() and is unaffected.
+	 *
+	 * @param bool   $protected Whether the key is protected.
+	 * @param string $meta_key  Meta key.
+	 * @return bool
+	 */
+	public function protect_meta_keys( $protected, $meta_key ) {
+		if ( 'beaf_meta' === $meta_key ) {
+			return true;
+		}
+
+		return $protected;
 	}
 
 }

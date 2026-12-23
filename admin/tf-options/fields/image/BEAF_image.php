@@ -16,7 +16,8 @@ if ( ! class_exists( 'BEAF_image' ) ) {
 			echo '<div class="tf-fieldset-media-preview tf-fieldset-media-preview ' . esc_attr( str_replace( array( "[", "]", "-" ), "_", esc_attr( $this->field_name() ) ) ) . '">';
 
 			if ( ! empty( $this->value ) ) {
-				echo '<div class="tf-image-close" tf-field-name=' . esc_attr( $this->field_name() ) . '>✖</div><img src=' . esc_attr( $this->value ) . ' />
+				// Attributes must be quoted, and the image URL escaped for a URL context.
+				echo '<div class="tf-image-close" tf-field-name="' . esc_attr( $this->field_name() ) . '">✖</div><img src="' . esc_url( $this->value ) . '" />
 			';
 			}
 			echo '</div>
