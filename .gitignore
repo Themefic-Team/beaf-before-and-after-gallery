@@ -1,2 +1,5 @@
 /node_modules
 yarn*
+
+# Internal docs (security test notes, PoC payloads) - never commit or ship
+dev-docs/
