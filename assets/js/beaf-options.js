@@ -1189,7 +1189,10 @@ var frame, gframe;
                 $this.parent().parent().find('input').val(attachment.url);
                 $this.parent().parent().find('.tf-media-attachment-id').val(attachment.id);
                 if (!$this.hasClass('bafg-video-upload')) {
-                    $this.parent().parent().find('.tf-fieldset-media-preview').html(`<div class="tf-image-close" tf-field-name='${fieldname}'>✖</div><img src='${attachment.url}' />`);
+                    // Build the preview with DOM APIs so values are never parsed as HTML.
+                    var $close = $('<div>', { 'class': 'tf-image-close' }).attr('tf-field-name', fieldname).text('✖');
+                    var $img = $('<img>').attr('src', attachment.url);
+                    $this.parent().parent().find('.tf-fieldset-media-preview').empty().append($close, $img);
                 }
             });
             frame.open();

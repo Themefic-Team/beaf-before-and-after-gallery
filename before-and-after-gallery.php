@@ -3,7 +3,7 @@
  * Plugin Name: Ultimate Before After Image Slider & Gallery - BEAF
  * Plugin URI: https://themefic.com/plugins/beaf/
  * Description: Would you like to show a comparison of two images? With BEAF, you can easily create before and after image sliders or galleries. Elementor Supported.
- * Version: 4.7.23
+ * Version: 4.7.24
  * Author: Themefic
  * Author URI: https://themefic.com/
  * License: GPLv2 or later
@@ -36,7 +36,7 @@ class BAFG_Before_After_Gallery {
 	 */
 	public function define_constants() {
 		define( 'BEAF_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
-		define( 'BEAF_VERSION', '4.7.23' );
+		define( 'BEAF_VERSION', '4.7.24' );
 		define( 'BEAF_ADMIN_PATH', BEAF_PLUGIN_PATH . 'admin/' );
 		define( 'BEAF_INC_PATH', BEAF_PLUGIN_PATH . 'inc/' );
 		define( 'BEAF_OPTIONS_PATH', BEAF_ADMIN_PATH . 'tf-options/' );
@@ -74,6 +74,30 @@ class BAFG_Before_After_Gallery {
 		$hook = new BafgHook;
 		$hook->init();
 
+		// Keep the slider meta out of core's custom-field write paths.
+		add_filter( 'is_protected_meta', array( $this, 'protect_meta_keys' ), 10, 2 );
+
+	}
+
+	/**
+	 * Mark the plugin's slider meta key as protected.
+	 *
+	 * The key has no leading underscore, so without this WordPress lets any user
+	 * who can edit a slider write it through the core Custom Fields parameters
+	 * (metakeyinput/metavalue, meta[id]), XML-RPC custom_fields and similar,
+	 * bypassing BEAF_Metabox::save_metabox() and its sanitization.
+	 * The plugin's own save path uses update_post_meta() and is unaffected.
+	 *
+	 * @param bool   $protected Whether the key is protected.
+	 * @param string $meta_key  Meta key.
+	 * @return bool
+	 */
+	public function protect_meta_keys( $protected, $meta_key ) {
+		if ( 'beaf_meta' === $meta_key ) {
+			return true;
+		}
+
+		return $protected;
 	}
 
 }
