@@ -4,7 +4,7 @@ Tags: before after, before after elementor, before after slider, before and afte
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.7.24
+Stable tag: 4.7.25
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -329,6 +329,10 @@ Yes, we provide full support on the WordPress.org forums & [Our Website](https:/
 20. Image Watermark (Pro)
 
 == Changelog ==
+
+= 4.7.25 – Dec 31, 2026 =
+- Fixed: Stored XSS in BEAF widget fields.
+- Improved: Elementor slider security.
 
 = 4.7.24 – Dec 23, 2026 = 
 - Improved: Security vulnerability fixes.
