@@ -115,8 +115,10 @@ class BAFG_Slider extends Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
         
-        if( !empty($settings['bafg_slide']) ){
-            echo do_shortcode('[bafg id="'.$settings['bafg_slide'].'"]');
+        // The SELECT control is not validated server side, so only a positive slider ID is used.
+        $bafg_slide = ( ! empty( $settings['bafg_slide'] ) && is_scalar( $settings['bafg_slide'] ) ) ? absint( $settings['bafg_slide'] ) : 0;
+        if ( $bafg_slide > 0 ) {
+            echo do_shortcode( '[bafg id="' . $bafg_slide . '"]' );
         }
 
         if (is_admin()){
